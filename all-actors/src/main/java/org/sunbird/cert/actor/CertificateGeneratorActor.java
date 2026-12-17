@@ -368,7 +368,7 @@ public class CertificateGeneratorActor extends BaseActor {
                         }
                         return encodedSvg;
                     } catch (Exception ex) {
-                        logger.error("generateCertificateV2:Exception Occurred while generating certificate. : {}", ex.getStackTrace());
+                        logger.error("generateCertificateV2:Exception Occurred while generating certificate. : {}", ex.getMessage(), ex);
                         throw new BaseException(IResponseMessage.INTERNAL_ERROR, ex.getMessage(), ResponseCode.SERVER_ERROR.getCode());
                     } finally {
                         certStore.close();
@@ -477,6 +477,10 @@ public class CertificateGeneratorActor extends BaseActor {
                     Map<String, Object> v2CertificateRegistry = certRegistryHelper.getCertificateRegistryUsingIdentifier(identifier);
                     if (MapUtils.isNotEmpty(v2CertificateRegistry)) {
                         return v2CertificateRegistry;
+                    }
+                    Map<String, Object> v1CertificateRegistry = certRegistryHelper.getCertificateRegistryUsingIdentifierV1(identifier);
+                    if (MapUtils.isNotEmpty(v1CertificateRegistry)) {
+                        return v1CertificateRegistry;
                     }
                 }
         }
